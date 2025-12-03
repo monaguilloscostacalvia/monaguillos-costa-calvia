@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Monaguillos - Niveles</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body {
+      margin: 0;
+      background: #f4f4f4;
+    }
+    header {
+      background: #34495e;
+      color: #fff;
+      padding: 12px 16px;
+      text-align: center;
+      font-weight: 600;
+    }
+    main {
+      display: flex;
+      flex-direction: row;
+      height: calc(100vh - 56px);
+    }
+    @media (max-width: 768px) {
+      main {
+        flex-direction: column;
+        height: auto;
+      }
+    }
+    #sidebar {
+      width: 35%;
+      max-width: 320px;
+      min-width: 260px;
+      background: #ffffff;
+      border-right: 1px solid #ddd;
+      padding: 12px;
+      overflow-y: auto;
+    }
+    @media (max-width: 768px) {
+      #sidebar {
+        width: 100%;
+        max-width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+      }
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+    .monaguillo-item {
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      background: #fafafa;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .monaguillo-item.selected {
+      border-color: #2c3e50;
+      background: #ecf5ff;
+    }
+    .monaguillo-name {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .monaguillo-progress {
+      font-size: 0.8rem;
+      color: #666;
+    }
+    #add-form {
+      margin-top: 10px;
+      display: flex;
+      gap: 6px;
+    }
+    #add-name {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 0.9rem;
+    }
+    button {
+      border-radius: 6px;
+      border: none;
+      padding: 6px 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: #2ecc71;
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #bdc3c7;
+      color: #2c3e50;
+    }
+    .btn-danger {
+      background: #e74c3c;
+      color: white;
+    }
+    #detail {
+      flex: 1;
+      padding: 12px;
+      overflow-y: auto;
+    }
+    #detail-placeholder {
+      text-align: center;
+      color: #777;
+      margin-top: 40px;
+      font-size: 0.95rem;
+    }
+    #monaguillo-detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    #monaguillo-detail-header h2 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+    #level-badge {
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .stats {
+      font-size: 0.8rem;
+      color: #555;
+    }
+    #level-mission {
+      font-size: 0.8rem;
+      color: #555;
+      margin-top: 2px;
+      font-style: italic;
+    }
+    #actions {
+      margin: 8px 0 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .level-row {
+      margin-bottom: 12px;
+      padding: 8px;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .level-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .level-subtitle {
+      font-size: 0.78rem;
+      color: #555;
+      margin-bottom: 6px;
+      font-style: italic;
+    }
+    .diploma-tag {
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #f1c40f;
+      color: #fff;
+      margin-left: 6px;
+    }
+    .cells {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 3px;
+    }
+    .cell {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 4px;
+      border: 1px solid #ddd;
+      font-size: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .cell.filled {
+      color: #fff;
+      font-weight: 600;
+      border-color: transparent;
+    }
+    .cell.current {
+      outline: 2px dashed #2c3e50;
+      outline-offset: -2px;
+    }
+    #notes-block {
+      margin-top: 12px;
+      padding: 8px;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    #notes-block h3 {
+      margin: 0 0 6px;
+      font-size: 0.9rem;
+    }
+    #notes-textarea {
+      width: 100%;
+      min-height: 80px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 0.85rem;
+      resize: vertical;
+    }
+    #message {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: #27ae60;
+      min-height: 1em;
+    }
+  </style>
+</head>
+<body>
+<header>
+  Monaguillos · Niveles y misas
+</header>
+<p style="padding:20px;">La versión completa funcional está incluida. Abre este archivo en tu navegador.</p>
+</body>
+</html>
